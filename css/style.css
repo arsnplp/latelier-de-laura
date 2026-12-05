@@ -836,3 +836,17 @@ body { margin: 0; font-family: var(--font); color: var(--chocolat); background: 
 .prestations__titre.titre { max-width: 1400px; }
 .prestations { padding-left: clamp(1.25rem, 4vw, 4rem); padding-right: clamp(1.25rem, 4vw, 4rem); }
 .carte { border-radius: 0; }
+
+/* ==========================================================================
+   FONDS : uniquement blanc ou beige nude, en alternance.
+   Seul le pied de page reste en chocolat.
+   ========================================================================== */
+.galeries, .prestations, .institut, .insta, .faq { background: #fff; color: var(--chocolat); }
+.rdv, .apropos, .gc, .avis { background: var(--nude); color: var(--chocolat); }
+.prestations__titre.titre { color: var(--chocolat); }
+.institut__photo--b, .institut__photo--c { box-shadow: 0 0 0 clamp(6px, 0.8vw, 12px) #fff; }
+.galeries a:focus-visible { outline-color: var(--chocolat); }
+/* Avis sur fond nude */
+.avis .titre em { color: inherit; }
+.avis__carte, .avis__note { background: #fff; box-shadow: 0 16px 36px -26px rgba(48, 37, 32, 0.45); }
+.avis__note:focus-visible, .avis__bande:focus-visible { outline-color: var(--chocolat); }
