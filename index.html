@@ -81,6 +81,20 @@
       </div>
     </section>
 
+    <!-- RÉSEAUX SOCIAUX ET CONTACT RAPIDE
+         Les adresses se règlent dans js/config.js. Un réseau dont l'adresse est vide n'est pas affiché. -->
+    <section class="rapide" id="reseaux" aria-label="Réseaux sociaux et contact rapide">
+      <p class="rapide__intro" aria-hidden="true">Retrouvez Laura</p>
+      <ul class="rapide__liste">
+        <li data-lien="instagram"><a class="rapide__lien" href="https://www.instagram.com/latelierdelaura.13/" target="_blank" rel="noopener"><span>Instagram</span><svg class="rapide__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li data-lien="tiktok" hidden><a class="rapide__lien" target="_blank" rel="noopener"><span>TikTok</span><svg class="rapide__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li data-lien="facebook" hidden><a class="rapide__lien" target="_blank" rel="noopener"><span>Facebook</span><svg class="rapide__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li data-lien="telephone"><a class="rapide__lien rapide__lien--appel" href="tel:+33631902796">
+          <svg class="rapide__tel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>
+          <span>M’appeler</span></a></li>
+      </ul>
+    </section>
+
     <!-- 03 · NAIL ART SUR MESURE (ex "Galeries et animation Matcha") : visuel à gauche, texte à droite -->
     <section class="galeries" id="galeries" data-apparition>
       <figure class="galeries__visuel">
@@ -197,27 +211,46 @@
       </div>
     </section>
 
+    <!-- ANIMATION MATCHA ET DÉFILEMENT DES RÉALISATIONS : EMPLACEMENT RÉSERVÉ
+         Composant indépendant, vide pour l'instant (aucun texte, aucune image, aucune animation).
+         Tant que data-etat="vide", la section n'occupe aucune place dans la page.
+         Pour l'activer : passer data-etat à "actif", remplir les trois zones ci-dessous,
+         puis écrire les styles dans le bloc "Matcha gallery" de css/style.css
+         et l'animation dans un nouveau fichier js/matcha-gallery.js. -->
+    <section class="matcha-gallery" id="matcha-gallery" data-etat="vide" aria-hidden="true">
+      <div class="matcha-gallery__scene">
+        <div class="matcha-gallery__titre"><!-- futur titre --></div>
+        <div class="matcha-gallery__piste"><!-- futures photographies et mains détourées --></div>
+        <div class="matcha-gallery__legende"><!-- future légende --></div>
+      </div>
+    </section>
+
     <!-- 06 · À PROPOS DE LAURA -->
     <section class="apropos" id="a-propos">
       <div class="apropos__texte">
         <h2 class="apropos__titre titre">À propos <em>de Laura</em></h2>
-        <!-- TEXTE PROVISOIRE : à remplacer par la vraie présentation de Laura (parcours, passion, approche) -->
-        <p>
-          Laura imagine chaque pose comme une création à part entière. Elle prend le temps d’écouter,
-          de conseiller, puis de dessiner au pinceau fin ce qui vous ressemble.
+        <!-- PRÉSENTATION DE LAURA
+             Rédaction à la première personne. Le paragraphe ci-dessous est provisoire et ne contient aucun fait.
+             Chaque bloc en commentaire correspond à une information à récupérer auprès de Laura :
+             retirer le commentaire et remplacer le texte entre crochets. Ne rien inventer. -->
+        <p data-apropos="approche">
+          J’imagine chaque pose comme une création à part entière. Je prends le temps de vous écouter,
+          de vous conseiller, puis de dessiner au pinceau fin ce qui vous ressemble.
         </p>
-        <p>
-          Ici viendra son histoire : son parcours, ce qui l’a menée au nail art
-          et sa façon d’accompagner chaque cliente.
-        </p>
+        <!-- <p data-apropos="parcours">[Mon parcours professionnel et mes années d’expérience]</p> -->
+        <!-- <p data-apropos="passion">[D’où vient ma passion pour les ongles]</p> -->
+        <!-- <p data-apropos="specialites">[Mes spécialités, mes techniques préférées, mon univers artistique]</p> -->
+        <!-- <p data-apropos="formations">[Mes formations et certifications]</p> -->
+        <!-- <p data-apropos="philosophie">[Ma philosophie de travail et ma relation avec mes clientes]</p> -->
+        <!-- <p data-apropos="difference">[Ce qui me différencie]</p> -->
       </div>
 
       <figure class="apropos__visuel">
         <span class="apropos__petales" aria-hidden="true"><i></i><i></i><i></i></span>
-        <!-- PHOTO PROVISOIRE (Unsplash, ce n'est pas Laura) : remplacer par assets/a-propos/laura.jpg -->
-        <img src="https://images.unsplash.com/photo-1741605071896-e31fa2441819?auto=format&fit=crop&w=1100&q=80"
-             alt="Portrait provisoire, en attendant la photo de Laura" loading="lazy" decoding="async"
-             onerror="this.style.visibility='hidden'">
+        <!-- EMPLACEMENT DE LA PHOTO DE LAURA
+             Dès qu'elle est fournie, la déposer dans assets/a-propos/laura.jpg et remplacer le bloc ci-dessous par :
+             <img src="assets/a-propos/laura.jpg" alt="Laura, Nail Artist à Trets" loading="lazy" decoding="async"> -->
+        <div class="apropos__attente" role="img" aria-label="Photographie de Laura à venir"><span>Photo à venir</span></div>
       </figure>
     </section>
 
@@ -404,7 +437,10 @@
       <div class="pied__col">
         <h3>Contact</h3>
         <p><a class="pied__lien pied__lien--fort" href="tel:+33631902796">06 31 90 27 96</a></p>
-        <!-- E-MAIL À AJOUTER ICI dès qu'il est fourni : <p><a class="pied__lien" href="mailto:...">...</a></p> -->
+        <!-- E-mail : à renseigner dans js/config.js. La ligne reste masquée tant que l'adresse est vide. -->
+        <p data-lien="email" hidden><a class="pied__lien pied__email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
+          <span data-email-texte></span></a></p>
         <ul class="pied__nav">
           <li><a class="pied__lien" href="#prestations">Prestations</a></li>
           <li><a class="pied__lien" href="#a-propos">À propos</a></li>
@@ -428,6 +464,7 @@
     </div>
   </footer>
 
+  <script src="js/config.js" defer></script>
   <script src="js/nav.js" defer></script>
   <script src="js/rendez-vous.js" defer></script>
   <script src="js/apparition.js" defer></script>

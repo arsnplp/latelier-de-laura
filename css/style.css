@@ -850,3 +850,60 @@ body { margin: 0; font-family: var(--font); color: var(--chocolat); background: 
 .avis .titre em { color: inherit; }
 .avis__carte, .avis__note { background: #fff; box-shadow: 0 16px 36px -26px rgba(48, 37, 32, 0.45); }
 .avis__note:focus-visible, .avis__bande:focus-visible { outline-color: var(--chocolat); }
+
+/* ---------- Réseaux sociaux et contact rapide ----------
+   Bande fine sous le header : un mot en manuscrite, puis les liens séparés par des filets. */
+.rapide {
+  background: var(--nude); color: var(--chocolat);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem 3rem; flex-wrap: wrap;
+  padding: clamp(0.9rem, 1.6vw, 1.4rem) max(clamp(1.25rem, 5vw, 5rem), calc((100vw - 1400px) / 2));
+}
+.rapide__intro { margin: 0; font-family: var(--font-script); font-size: clamp(2.2rem, 3.2vw, 3.2rem); line-height: 1; white-space: nowrap; }
+.rapide__liste { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; flex-wrap: wrap; }
+.rapide__liste li { display: flex; }
+.rapide__liste li[hidden] { display: none; }
+.rapide__liste li:not([hidden]) ~ li:not([hidden]) { border-left: 1px solid rgba(48, 37, 32, 0.22); }
+.rapide__lien {
+  position: relative; display: inline-flex; align-items: center; gap: 0.5em; min-height: 48px;
+  padding: 0 clamp(1rem, 2.2vw, 2.2rem); color: inherit; text-decoration: none;
+  font-weight: 500; font-size: clamp(1.15rem, 1.4vw, 1.4rem); white-space: nowrap;
+  transition: color 0.3s;
+}
+.rapide__lien span { position: relative; padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.45s cubic-bezier(0.22, 0.8, 0.2, 1); }
+.rapide__fleche, .rapide__tel { width: 0.85em; height: 0.85em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.rapide__fleche { opacity: 0; transform: translate(-6px, 6px); transition: opacity 0.35s, transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1); }
+.rapide__tel { width: 1em; height: 1em; transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1); }
+.rapide__lien:hover, .rapide__lien:focus-visible { color: var(--marron); }
+.rapide__lien:hover span, .rapide__lien:focus-visible span { background-size: 100% 1px; }
+.rapide__lien:hover .rapide__fleche, .rapide__lien:focus-visible .rapide__fleche { opacity: 1; transform: none; }
+.rapide__lien:hover .rapide__tel, .rapide__lien:focus-visible .rapide__tel { transform: rotate(-12deg) scale(1.1); }
+.rapide__lien:focus-visible { outline: 2px solid var(--chocolat); outline-offset: -4px; }
+.rapide__liste li:last-child .rapide__lien { padding-right: 0; }
+@media (max-width: 760px) {
+  .rapide { flex-direction: column; align-items: stretch; gap: 0.4rem; padding-top: 1.1rem; padding-bottom: 0.6rem; }
+  .rapide__intro { text-align: center; }
+  .rapide__liste { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(48, 37, 32, 0.22); }
+  .rapide__liste li:not([hidden]) ~ li:not([hidden]) { border-left: 0; }
+  .rapide__lien, .rapide__liste li:last-child .rapide__lien { width: 100%; justify-content: center; min-height: 52px; padding: 0 0.5rem; }
+  .rapide__fleche { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rapide__lien span, .rapide__fleche, .rapide__tel { transition: none; } }
+
+/* ---------- Matcha gallery (emplacement réservé) ----------
+   Vide pour l'instant : la section ne prend aucune place tant que data-etat="vide".
+   Les styles de la future animation viendront ici, sous .matcha-gallery[data-etat="actif"]. */
+.matcha-gallery[data-etat="vide"] { display: none; }
+.matcha-gallery[data-etat="actif"] { position: relative; overflow: hidden; background: #fff; color: var(--chocolat); }
+.matcha-gallery__scene { position: relative; }
+
+/* ---------- À propos : emplacement de la photo de Laura ---------- */
+.apropos__attente {
+  width: 100%; aspect-ratio: 4 / 5; display: grid; place-items: center;
+  background: #EFE4DA; color: var(--marron);
+  border-radius: clamp(120px, 17vw, 260px) 6px 6px 6px;
+}
+.apropos__attente span { font-style: italic; font-size: 1.15rem; padding: 0.5em 1.3em; border: 1px dashed currentColor; border-radius: 99px; }
+
+/* ---------- Pied de page : e-mail ---------- */
+.pied__email { display: inline-flex; align-items: center; gap: 0.55em; }
+.pied__email svg { width: 1.05em; height: 1.05em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
