@@ -10,6 +10,7 @@
   var etat = items.map(function (it) { return ordre.filter(function (p) { return it.classList.contains(p); })[0]; });
   var reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var minuterie, visible = false;
+  var nom = section.querySelector("[data-fan-nom]"), minuterieNom;
 
   function appliquer() {
     items.forEach(function (it, k) {
@@ -17,6 +18,14 @@
       it.classList.add(etat[k]);
       it.setAttribute("aria-current", etat[k] === "pos-c" ? "true" : "false");
     });
+    /* Nom de l'album au centre, affiché sous l'éventail */
+    var centre = items[etat.indexOf("pos-c")];
+    if (nom && centre && nom.textContent !== centre.dataset.nom) {
+      if (reduit) { nom.textContent = centre.dataset.nom; return; }
+      nom.classList.add("fondu");
+      clearTimeout(minuterieNom);
+      minuterieNom = setTimeout(function () { nom.textContent = centre.dataset.nom; nom.classList.remove("fondu"); }, 350);
+    }
   }
   /* sens = 1 : l'album de droite passe au centre ; sens = -1 : celui de gauche.
      L'album qui change de côté fait le tour par le fond. Un seul mouvement à la fois. */

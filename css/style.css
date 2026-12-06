@@ -893,7 +893,10 @@ body { margin: 0; font-family: var(--font); color: var(--chocolat); background: 
    Même mécanique que l'éventail des boissons de Chacha Pilates, sans texte.
    Trois positions : .pos-l (gauche), .pos-c (centre), .pos-r (droite). */
 .matcha-gallery[data-etat="vide"] { display: none; }
-.matcha-gallery { background: #fff; color: var(--chocolat); overflow: hidden; text-align: center; padding: 0 clamp(1.25rem, 4vw, 4.5rem) clamp(4.5rem, 9vw, 8.5rem); }
+.matcha-gallery { background: #fff; color: var(--chocolat); overflow: hidden; text-align: center; padding: clamp(3rem, 7vw, 7rem) clamp(1.25rem, 4vw, 4rem) clamp(4.5rem, 9vw, 8.5rem); }
+.matcha-gallery__titre { max-width: 1400px; margin: 0 auto; }
+.fan-nom { margin: 72px 0 0; font-family: var(--font); font-weight: 500; font-size: clamp(1.7rem, 2.6vw, 2.5rem); line-height: 1; color: var(--chocolat); transition: opacity 0.35s ease; }
+.fan-nom.fondu { opacity: 0; }
 .matcha-gallery__scene { position: relative; max-width: 1200px; margin: 0 auto; }
 .fan {
   --l: 560px; --h: 374px; --ecart: 330px;
@@ -920,7 +923,7 @@ body { margin: 0; font-family: var(--font); color: var(--chocolat); background: 
 .fan-item.tour-fond.vers-r { --depart: var(--pos-l); --arrivee: var(--pos-r); }
 .fan-item.tour-fond.vers-l { --depart: var(--pos-r); --arrivee: var(--pos-l); }
 @keyframes fan-tour { 0% { transform: var(--depart); } 50% { transform: var(--pos-fond); } 100% { transform: var(--arrivee); } }
-.fan-nav { display: flex; justify-content: center; gap: 10px; margin-top: 44px; }
+.fan-nav { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
 .fan-nav button {
   width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer; padding: 0;
   border: 1px solid var(--chocolat); background: transparent; color: var(--chocolat); transition: background 0.3s, color 0.3s;
@@ -936,9 +939,10 @@ body { margin: 0; font-family: var(--font); color: var(--chocolat); background: 
     --pos-l: translateX(-50%) translateX(calc(var(--ecart) * -1)) translateY(34px) scale(0.6) rotate(-14deg);
     --pos-r: translateX(-50%) translateX(var(--ecart)) translateY(34px) scale(0.6) rotate(14deg);
   }
-  .fan-nav { margin-top: 30px; }
+  .fan-nom { margin-top: 52px; }
+  .fan-nav { margin-top: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .fan-item { transition: none; } .fan-item.tour-fond { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fan-nom { transition: none; } .fan-item { transition: none; } .fan-item.tour-fond { animation: none; } }
 
 /* ---------- À propos : emplacement de la photo de Laura ---------- */
 .apropos__attente {

@@ -213,22 +213,23 @@
 
     <!-- ALBUMS DE RÉALISATIONS (matcha-gallery)
          Reprise de l'éventail des boissons de Chacha Pilates : un album au centre, deux sur les côtés,
-         qui tournent au clic, aux flèches ou tout seuls. Aucun texte visible.
+         qui tournent au clic, aux flèches ou tout seuls. Sous l'éventail : le nom de l'album au centre.
          Images : assets/albums/. Animation : js/matcha-gallery.js. -->
     <section class="matcha-gallery" id="matcha-gallery" data-etat="actif" aria-labelledby="matcha-gallery-titre">
-      <h2 class="visuellement-cache" id="matcha-gallery-titre">Albums de réalisations</h2>
+      <h2 class="matcha-gallery__titre titre" id="matcha-gallery-titre">Voir nos <em>réalisations</em></h2>
       <div class="matcha-gallery__scene">
         <div class="fan" data-fan>
-          <button type="button" class="fan-item pos-l" data-album="classique" aria-label="Album Classique">
+          <button type="button" class="fan-item pos-l" data-album="classique" data-nom="Classique" aria-label="Album Classique">
             <img src="assets/albums/album-classique.webp" alt="Album ouvert : poses classiques, french blanche et teintes nude" width="1300" height="867" loading="lazy" decoding="async" draggable="false">
           </button>
-          <button type="button" class="fan-item pos-c" data-album="nail-art" aria-label="Album Nail Art">
+          <button type="button" class="fan-item pos-c" data-album="nail-art" data-nom="Nail Art" aria-label="Album Nail Art">
             <img src="assets/albums/album-nail-art.webp" alt="Album ouvert : nail art, fleurs en relief, filets dorés et motif léopard" width="1300" height="867" loading="lazy" decoding="async" draggable="false">
           </button>
-          <button type="button" class="fan-item pos-r" data-album="semi-permanent" aria-label="Album Semi-permanent">
+          <button type="button" class="fan-item pos-r" data-album="semi-permanent" data-nom="Semi-permanent" aria-label="Album Semi-permanent">
             <img src="assets/albums/album-semi-permanent.webp" alt="Album ouvert : semi-permanent, couleurs unies bordeaux, noir, vert et rose" width="1300" height="867" loading="lazy" decoding="async" draggable="false">
           </button>
         </div>
+        <p class="fan-nom" data-fan-nom aria-live="polite">Nail Art</p>
         <div class="fan-nav">
           <button type="button" data-fprev aria-label="Album précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
           <button type="button" data-fnext aria-label="Album suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
