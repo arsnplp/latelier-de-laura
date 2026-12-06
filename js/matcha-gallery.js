@@ -18,10 +18,26 @@
       it.setAttribute("aria-current", etat[k] === "pos-c" ? "true" : "false");
     });
   }
-  /* sens = 1 : l'album de droite passe au centre ; sens = -1 : celui de gauche */
+  /* sens = 1 : l'album de droite passe au centre ; sens = -1 : celui de gauche.
+     L'album qui change de côté fait le tour par le fond. Un seul mouvement à la fois. */
+  var occupe = false;
   function tourner(sens) {
+    if (occupe) return;
+    var avant = etat.slice();
     etat = etat.map(function (p) { return ordre[((ordre.indexOf(p) - sens) % 3 + 3) % 3]; });
+    items.forEach(function (it, k) {
+      it.classList.remove("tour-fond", "vers-l", "vers-r");
+      if (reduit) return;
+      if (avant[k] === "pos-l" && etat[k] === "pos-r") it.classList.add("tour-fond", "vers-r");
+      if (avant[k] === "pos-r" && etat[k] === "pos-l") it.classList.add("tour-fond", "vers-l");
+    });
     appliquer(); relancer();
+    if (reduit) return;
+    occupe = true;
+    setTimeout(function () {
+      occupe = false;
+      items.forEach(function (it) { it.classList.remove("tour-fond", "vers-l", "vers-r"); });
+    }, 850);
   }
   function relancer() {
     clearInterval(minuterie);
