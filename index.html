@@ -32,7 +32,7 @@
       </a>
       <nav class="nav" aria-label="Navigation principale">
         <a href="#prestations">Prestations</a>
-        <a href="#galeries">Réalisations</a>
+        <a href="#matcha-gallery">Réalisations</a>
         <a href="#a-propos">À propos</a>
         <a href="#cartes-cadeaux">Cartes cadeaux</a>
         <a href="#avis">Avis</a>
@@ -51,7 +51,7 @@
   <div class="mmenu" id="menu-mobile" hidden data-mmenu>
     <nav aria-label="Navigation mobile">
       <a href="#prestations"><small>01</small>Prestations</a>
-      <a href="#galeries"><small>02</small>Réalisations</a>
+      <a href="#matcha-gallery"><small>02</small>Réalisations</a>
       <a href="#a-propos"><small>03</small>À propos</a>
       <a href="#institut"><small>04</small>L’institut</a>
       <a href="#cartes-cadeaux"><small>05</small>Cartes cadeaux</a>
@@ -172,7 +172,7 @@
     <section class="prestations" id="prestations">
       <h2 class="prestations__titre titre">Nos <em>prestations</em></h2>
       <div class="cartes">
-        <a class="carte" href="#galeries">
+        <a class="carte" href="#matcha-gallery" data-album="nail-art">
           <!-- Réalisation de Laura (Instagram @latelierdelaura.13) -->
           <img src="assets/prestations/nail-art.jpg" alt="Nail art rose en relief avec perles dorées, réalisé par Laura" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <span class="carte__voile" aria-hidden="true"></span>
@@ -181,7 +181,7 @@
             <span class="carte__texte">Motifs, reliefs, touches dorées : votre idée, dessinée sur mesure.</span>
           </span>
         </a>
-        <a class="carte" href="#galeries">
+        <a class="carte" href="#matcha-gallery" data-album="classique">
           <!-- Réalisation de Laura (Instagram @latelierdelaura.13) -->
           <img src="assets/prestations/classique.jpg" alt="French en amande, noire et blanche, réalisée par Laura" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <span class="carte__voile" aria-hidden="true"></span>
@@ -190,7 +190,7 @@
             <span class="carte__texte">Gel, Pop-it ou gainage pour une pose nette, à la forme qui vous va.</span>
           </span>
         </a>
-        <a class="carte" href="#galeries">
+        <a class="carte" href="#matcha-gallery" data-album="semi-permanent">
           <!-- Réalisation de Laura (Instagram @latelierdelaura.13) -->
           <img src="assets/prestations/semi-permanent.jpg" alt="French blanche sur ongles carrés, réalisée par Laura" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <span class="carte__voile" aria-hidden="true"></span>
@@ -199,7 +199,7 @@
             <span class="carte__texte">Une couleur brillante qui tient, sur vos ongles naturels.</span>
           </span>
         </a>
-        <a class="carte carte--large" href="#galeries">
+        <a class="carte carte--large" href="#matcha-gallery">
           <!-- Image fournie (visuel d'illustration, pas une photo de l'institut) -->
           <img src="assets/prestations/spa-beaute-des-pieds.jpg" alt="Soin des pieds dans un bain aux pétales de rose" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <span class="carte__voile" aria-hidden="true"></span>
@@ -211,17 +211,28 @@
       </div>
     </section>
 
-    <!-- ANIMATION MATCHA ET DÉFILEMENT DES RÉALISATIONS : EMPLACEMENT RÉSERVÉ
-         Composant indépendant, vide pour l'instant (aucun texte, aucune image, aucune animation).
-         Tant que data-etat="vide", la section n'occupe aucune place dans la page.
-         Pour l'activer : passer data-etat à "actif", remplir les trois zones ci-dessous,
-         puis écrire les styles dans le bloc "Matcha gallery" de css/style.css
-         et l'animation dans un nouveau fichier js/matcha-gallery.js. -->
-    <section class="matcha-gallery" id="matcha-gallery" data-etat="vide" aria-hidden="true">
+    <!-- ALBUMS DE RÉALISATIONS (matcha-gallery)
+         Reprise de l'éventail des boissons de Chacha Pilates : un album au centre, deux sur les côtés,
+         qui tournent au clic, aux flèches ou tout seuls. Aucun texte visible.
+         Images : assets/albums/. Animation : js/matcha-gallery.js. -->
+    <section class="matcha-gallery" id="matcha-gallery" data-etat="actif" aria-labelledby="matcha-gallery-titre">
+      <h2 class="visuellement-cache" id="matcha-gallery-titre">Albums de réalisations</h2>
       <div class="matcha-gallery__scene">
-        <div class="matcha-gallery__titre"><!-- futur titre --></div>
-        <div class="matcha-gallery__piste"><!-- futures photographies et mains détourées --></div>
-        <div class="matcha-gallery__legende"><!-- future légende --></div>
+        <div class="fan" data-fan>
+          <button type="button" class="fan-item pos-l" data-album="classique" aria-label="Album Classique">
+            <img src="assets/albums/album-classique.webp" alt="Album ouvert : poses classiques, french blanche et teintes nude" width="1300" height="867" loading="lazy" decoding="async" draggable="false">
+          </button>
+          <button type="button" class="fan-item pos-c" data-album="nail-art" aria-label="Album Nail Art">
+            <img src="assets/albums/album-nail-art.webp" alt="Album ouvert : nail art, fleurs en relief, filets dorés et motif léopard" width="1300" height="867" loading="lazy" decoding="async" draggable="false">
+          </button>
+          <button type="button" class="fan-item pos-r" data-album="semi-permanent" aria-label="Album Semi-permanent">
+            <img src="assets/albums/album-semi-permanent.webp" alt="Album ouvert : semi-permanent, couleurs unies bordeaux, noir, vert et rose" width="1300" height="867" loading="lazy" decoding="async" draggable="false">
+          </button>
+        </div>
+        <div class="fan-nav">
+          <button type="button" data-fprev aria-label="Album précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
+          <button type="button" data-fnext aria-label="Album suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+        </div>
       </div>
     </section>
 
@@ -471,5 +482,6 @@
   <script src="js/carte-cadeau.js" defer></script>
   <script src="js/avis.js" defer></script>
   <script src="js/faq.js" defer></script>
+  <script src="js/matcha-gallery.js" defer></script>
 </body>
 </html>

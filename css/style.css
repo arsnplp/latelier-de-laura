@@ -889,12 +889,46 @@ body { margin: 0; font-family: var(--font); color: var(--chocolat); background: 
 }
 @media (prefers-reduced-motion: reduce) { .rapide__lien span, .rapide__fleche, .rapide__tel { transition: none; } }
 
-/* ---------- Matcha gallery (emplacement réservé) ----------
-   Vide pour l'instant : la section ne prend aucune place tant que data-etat="vide".
-   Les styles de la future animation viendront ici, sous .matcha-gallery[data-etat="actif"]. */
+/* ---------- Matcha gallery : éventail des albums ----------
+   Même mécanique que l'éventail des boissons de Chacha Pilates, sans texte.
+   Trois positions : .pos-l (gauche), .pos-c (centre), .pos-r (droite). */
 .matcha-gallery[data-etat="vide"] { display: none; }
-.matcha-gallery[data-etat="actif"] { position: relative; overflow: hidden; background: #fff; color: var(--chocolat); }
-.matcha-gallery__scene { position: relative; }
+.matcha-gallery { background: #fff; color: var(--chocolat); overflow: hidden; text-align: center; padding: 0 clamp(1.25rem, 4vw, 4.5rem) clamp(4.5rem, 9vw, 8.5rem); }
+.matcha-gallery__scene { position: relative; max-width: 1200px; margin: 0 auto; }
+.fan { --l: 560px; --h: 374px; --ecart: 330px; position: relative; height: calc(var(--h) * 1.18 + 70px); max-width: 1100px; margin: 0 auto; perspective: 1200px; }
+.fan-item {
+  position: absolute; left: 50%; bottom: 0; width: var(--l); height: var(--h); padding: 0; border: 0; background: none;
+  transform-origin: 50% 100%; cursor: pointer; will-change: transform;
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s ease, filter 0.8s ease;
+}
+.fan-item img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 30px 40px rgba(48, 37, 32, 0.24)); pointer-events: none; user-select: none; }
+.fan-item.pos-c { transform: translateX(-50%) scale(1.18) rotate(0deg); z-index: 3; cursor: default; }
+.fan-item.pos-l { transform: translateX(-50%) translateX(calc(var(--ecart) * -1)) translateY(40px) scale(0.72) rotate(-12deg); z-index: 2; opacity: 0.92; }
+.fan-item.pos-r { transform: translateX(-50%) translateX(var(--ecart)) translateY(40px) scale(0.72) rotate(12deg); z-index: 2; opacity: 0.92; }
+.fan-item.pos-l:hover, .fan-item.pos-r:hover { opacity: 1; }
+.fan-item:focus-visible { outline: 2px solid var(--chocolat); outline-offset: 6px; }
+.fan::after {
+  content: ""; position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%);
+  width: 70%; height: 40px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(48, 37, 32, 0.16), rgba(48, 37, 32, 0) 70%);
+}
+.fan-nav { display: flex; justify-content: center; gap: 10px; margin-top: 44px; }
+.fan-nav button {
+  width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer; padding: 0;
+  border: 1px solid var(--chocolat); background: transparent; color: var(--chocolat); transition: background 0.3s, color 0.3s;
+}
+.fan-nav button:hover, .fan-nav button:focus-visible { background: var(--chocolat); color: var(--ivoire); }
+.fan-nav button:focus-visible { outline: 2px solid var(--chocolat); outline-offset: 3px; }
+.fan-nav svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+@media (max-width: 1100px) { .fan { --l: 440px; --h: 294px; --ecart: 240px; } }
+@media (max-width: 640px) {
+  .fan { --l: 270px; --h: 180px; --ecart: 96px; height: calc(var(--h) * 1.12 + 60px); }
+  .fan-item.pos-c { transform: translateX(-50%) scale(1.12); }
+  .fan-item.pos-l { transform: translateX(-50%) translateX(calc(var(--ecart) * -1)) translateY(34px) scale(0.6) rotate(-14deg); }
+  .fan-item.pos-r { transform: translateX(-50%) translateX(var(--ecart)) translateY(34px) scale(0.6) rotate(14deg); }
+  .fan-nav { margin-top: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .fan-item { transition: none; } }
 
 /* ---------- À propos : emplacement de la photo de Laura ---------- */
 .apropos__attente {
