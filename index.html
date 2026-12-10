@@ -16,7 +16,12 @@
      {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"18:00"}],
    "sameAs":["https://www.instagram.com/latelierdelaura.13/","https://www.planity.com/latelier-de-laura-13530-trets"]}
   </script>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/logo/logo-rond-192.webp" type="image/webp">
+  <!-- Chargés en priorité : l'image du header et les deux polices visibles dès l'arrivée -->
+  <link rel="preload" href="assets/hero/hero-fond.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mrs-saint-delafield-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261210d">
 </head>
 <body>
 
@@ -24,7 +29,7 @@
   <header class="header" data-header>
     <div class="header__pill">
       <a href="#hero" class="brand">
-        <img class="brand__logo" src="assets/logo/logo-rond-192.png" alt="" width="48" height="48">
+        <img class="brand__logo" src="assets/logo/logo-rond-192.webp" alt="" width="48" height="48">
         <span class="brand__text">
           <span class="brand__name">L’Atelier de Laura</span>
           <span class="brand__tag">Nail Artist</span>
@@ -32,7 +37,7 @@
       </a>
       <nav class="nav" aria-label="Navigation principale">
         <a href="#prestations">Prestations</a>
-        <a href="#matcha-gallery">Réalisations</a>
+        <a href="#defile">Inspirations</a>
         <a href="#a-propos">À propos</a>
         <a href="#cartes-cadeaux">Cartes cadeaux</a>
         <a href="#avis">Avis</a>
@@ -51,7 +56,7 @@
   <div class="mmenu" id="menu-mobile" hidden data-mmenu>
     <nav aria-label="Navigation mobile">
       <a href="#prestations"><small>01</small>Prestations</a>
-      <a href="#matcha-gallery"><small>02</small>Réalisations</a>
+      <a href="#defile"><small>02</small>Inspirations</a>
       <a href="#a-propos"><small>03</small>À propos</a>
       <a href="#institut"><small>04</small>L’institut</a>
       <a href="#cartes-cadeaux"><small>05</small>Cartes cadeaux</a>
@@ -69,7 +74,7 @@
   <main>
     <!-- 02 · HERO / HEADER -->
     <section class="hero" id="hero">
-      <!-- Image de fond : assets/hero/hero-fond.jpg -->
+      <!-- Image de fond : assets/hero/hero-fond.webp -->
       <div class="hero__contenu">
         <h1 class="hero__titre">
           L’Atelier
@@ -99,7 +104,7 @@
     <section class="galeries" id="galeries" data-apparition>
       <figure class="galeries__visuel">
         <!-- Image fournie : visuel d'inspiration, ce n'est pas une réalisation de Laura -->
-        <img src="assets/galerie/visuel-nail-art.jpg" alt="Mains croisées devant un visage, ongles longs ornés de nail art et de bijoux dorés" loading="lazy" decoding="async">
+        <img src="assets/galerie/visuel-ongles-lavande.webp" alt="Mains posées sur un magazine, ongles amande effet lavande pailleté et bagues dorées" loading="lazy" decoding="async">
       </figure>
       <div class="galeries__texte">
         <h2 class="galeries__titre titre">Osez des ongles <em>qui vous ressemblent</em></h2>
@@ -136,7 +141,7 @@
         </svg>
 
         <article class="etape etape--1">
-          <div class="etape__photo"><img src="assets/rendez-vous/1-inspiration.jpg" alt="Nuancier de roses et croquis d’ongles" loading="lazy" decoding="async"></div>
+          <div class="etape__photo"><img src="assets/rendez-vous/1-inspiration.webp" alt="Nuancier de roses et croquis d’ongles" loading="lazy" decoding="async"></div>
           <div class="etape__carte">
             <span class="etape__numero">01</span>
             <h3 class="etape__nom">Inspiration</h3>
@@ -145,7 +150,7 @@
         </article>
 
         <article class="etape etape--2">
-          <div class="etape__photo"><img src="assets/rendez-vous/2-creation.jpg" alt="Pinceau fin dessinant un motif sur un ongle" loading="lazy" decoding="async"></div>
+          <div class="etape__photo"><img src="assets/rendez-vous/2-creation.webp" alt="Pinceau fin dessinant un motif sur un ongle" loading="lazy" decoding="async"></div>
           <div class="etape__carte">
             <span class="etape__numero">02</span>
             <h3 class="etape__nom">Création</h3>
@@ -154,7 +159,7 @@
         </article>
 
         <article class="etape etape--3">
-          <div class="etape__photo"><img src="assets/rendez-vous/3-sublimation.jpg" alt="Ongles en amande roses et brillants" loading="lazy" decoding="async"></div>
+          <div class="etape__photo"><img src="assets/rendez-vous/3-sublimation.webp" alt="Ongles en amande roses et brillants" loading="lazy" decoding="async"></div>
           <div class="etape__carte">
             <span class="etape__numero">03</span>
             <h3 class="etape__nom">Sublimation</h3>
@@ -172,36 +177,36 @@
     <section class="prestations" id="prestations">
       <h2 class="prestations__titre titre">Nos <em>prestations</em></h2>
       <div class="cartes">
-        <a class="carte" href="#matcha-gallery" data-album="nail-art">
+        <a class="carte" href="#defile">
           <!-- Réalisation de Laura (Instagram @latelierdelaura.13) -->
-          <img src="assets/prestations/nail-art.jpg" alt="Nail art rose en relief avec perles dorées, réalisé par Laura" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+          <img src="assets/prestations/nail-art.webp" alt="Nail art rose en relief avec perles dorées, réalisé par Laura" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <span class="carte__voile" aria-hidden="true"></span>
           <span class="carte__contenu">
             <span class="carte__titre">Nail Art</span>
             <span class="carte__texte">Motifs, reliefs, touches dorées : votre idée, dessinée sur mesure.</span>
           </span>
         </a>
-        <a class="carte" href="#matcha-gallery" data-album="classique">
+        <a class="carte" href="#defile">
           <!-- Réalisation de Laura (Instagram @latelierdelaura.13) -->
-          <img src="assets/prestations/classique.jpg" alt="French en amande, noire et blanche, réalisée par Laura" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+          <img src="assets/prestations/classique.webp" alt="French en amande, noire et blanche, réalisée par Laura" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <span class="carte__voile" aria-hidden="true"></span>
           <span class="carte__contenu">
             <span class="carte__titre">Classique</span>
             <span class="carte__texte">Gel, Pop-it ou gainage pour une pose nette, à la forme qui vous va.</span>
           </span>
         </a>
-        <a class="carte" href="#matcha-gallery" data-album="semi-permanent">
+        <a class="carte" href="#defile">
           <!-- Réalisation de Laura (Instagram @latelierdelaura.13) -->
-          <img src="assets/prestations/semi-permanent.jpg" alt="French blanche sur ongles carrés, réalisée par Laura" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+          <img src="assets/prestations/semi-permanent.webp" alt="French blanche sur ongles carrés, réalisée par Laura" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <span class="carte__voile" aria-hidden="true"></span>
           <span class="carte__contenu">
             <span class="carte__titre">Semi-permanent</span>
             <span class="carte__texte">Une couleur brillante qui tient, sur vos ongles naturels.</span>
           </span>
         </a>
-        <a class="carte carte--large" href="#matcha-gallery">
+        <a class="carte carte--large" href="#defile">
           <!-- Image fournie (visuel d'illustration, pas une photo de l'institut) -->
-          <img src="assets/prestations/spa-beaute-des-pieds.jpg" alt="Soin des pieds dans un bain aux pétales de rose" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+          <img src="assets/prestations/spa-beaute-des-pieds.webp" alt="Soin des pieds dans un bain aux pétales de rose" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <span class="carte__voile" aria-hidden="true"></span>
           <span class="carte__contenu">
             <span class="carte__titre">Spa <br>Beauté des pieds</span>
@@ -211,29 +216,24 @@
       </div>
     </section>
 
-    <!-- ALBUMS DE RÉALISATIONS (matcha-gallery)
-         Reprise de l'éventail des boissons de Chacha Pilates : un album au centre, deux sur les côtés,
-         qui tournent au clic, aux flèches ou tout seuls. Sous l'éventail : le nom de l'album au centre.
-         Images : assets/albums/. Animation : js/matcha-gallery.js. -->
-    <section class="matcha-gallery" id="matcha-gallery" data-etat="actif" aria-labelledby="matcha-gallery-titre">
-      <h2 class="matcha-gallery__titre titre" id="matcha-gallery-titre">Voir nos <em>réalisations</em></h2>
-      <div class="matcha-gallery__scene">
-        <div class="fan" data-fan>
-          <button type="button" class="fan-item pos-l" data-album="classique" data-nom="Classique" aria-label="Album Classique">
-            <img src="assets/albums/album-classique.webp?v=2" alt="Album ouvert : poses classiques, french blanche, french à pois, paillettes et fleurs de cerisier" width="1300" height="867" loading="lazy" decoding="async" draggable="false">
-          </button>
-          <button type="button" class="fan-item pos-c" data-album="nail-art" data-nom="Nail Art" aria-label="Album Nail Art">
-            <img src="assets/albums/album-nail-art.webp?v=2" alt="Album ouvert : nail art, fleurs et coquillages en relief, perles dorées, strass et french à pois" width="1300" height="867" loading="lazy" decoding="async" draggable="false">
-          </button>
-          <button type="button" class="fan-item pos-r" data-album="semi-permanent" data-nom="Semi-permanent" aria-label="Album Semi-permanent">
-            <img src="assets/albums/album-semi-permanent.webp?v=2" alt="Album ouvert : semi-permanent, french blanche, french dentelle noire et blanche, pois et pointes rouges" width="1300" height="867" loading="lazy" decoding="async" draggable="false">
-          </button>
+    <!-- DÉFILÉ (remplace l'éventail des albums, sauvegardé dans _sauvegarde-albums/)
+         Une vidéo, quatre filles. Chacune entre, montre ses ongles et reste là tant qu'on ne clique pas.
+         Le bouton fait entrer la suivante ; après la dernière, un fondu ramène l'écran blanc du départ
+         et la vidéo repart du début. Vidéo : assets/video/defile-ongles.mp4. Script : js/defile.js.
+         Vidéo générée (Kling) : visuel d'inspiration, pas des réalisations de Laura. -->
+    <section class="defile" id="defile" aria-labelledby="defile-titre" data-defile>
+      <div class="defile__texte">
+        <h2 class="defile__titre titre" id="defile-titre">Trouvez <em>votre style</em></h2>
+        <p>Nude, french, rose bonbon ou cuivré : chaque cliente repart avec des ongles qui lui ressemblent.</p>
+        <div class="defile__actions">
+          <button type="button" class="btn defile__btn" data-defile-suivante><span class="btn__text">Style suivant</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+          <p class="defile__compteur" aria-live="polite"><span data-defile-numero>01</span><span class="defile__sur"> / 04</span></p>
         </div>
-        <p class="fan-nom" data-fan-nom aria-live="polite">Nail Art</p>
-        <div class="fan-nav">
-          <button type="button" data-fprev aria-label="Album précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
-          <button type="button" data-fnext aria-label="Album suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
-        </div>
+      </div>
+      <div class="defile__scene">
+        <video class="defile__video" src="assets/video/defile-ongles.mp4?v=2" muted playsinline preload="metadata" disablepictureinpicture aria-label="Quatre femmes montrent tour à tour leurs ongles : french nude, french rose, nail art rose et ongles cuivrés"></video>
+        <span class="defile__voile" aria-hidden="true"></span>
+        <p class="defile__mention">Vidéo générée par IA</p>
       </div>
     </section>
 
@@ -282,13 +282,13 @@
       </div>
 
       <figure class="institut__photo institut__photo--a">
-        <img src="assets/institut/poste-de-travail-mur-terracotta.jpg" alt="Le poste de travail de Laura : table blanche, lampe et fauteuil devant un mur terracotta" loading="lazy" decoding="async">
+        <img src="assets/institut/poste-de-travail-mur-terracotta.webp" alt="Le poste de travail de Laura : table blanche, lampe et fauteuil devant un mur terracotta" loading="lazy" decoding="async">
       </figure>
       <figure class="institut__photo institut__photo--b">
-        <img src="assets/institut/table-manucure-lampe.jpg" alt="La table de manucure avec son nuancier et un plaid posé sur le fauteuil" loading="lazy" decoding="async">
+        <img src="assets/institut/table-manucure-lampe.webp" alt="La table de manucure avec son nuancier et un plaid posé sur le fauteuil" loading="lazy" decoding="async">
       </figure>
       <figure class="institut__photo institut__photo--c">
-        <img src="assets/institut/espace-de-travail-vue-large.jpg" alt="Vue d’ensemble de l’institut et de sa collection de vernis" loading="lazy" decoding="async">
+        <img src="assets/institut/espace-de-travail-vue-large.webp" alt="Vue d’ensemble de l’institut et de sa collection de vernis" loading="lazy" decoding="async">
       </figure>
     </section>
 
@@ -420,7 +420,7 @@
     <div class="pied__grille">
       <div class="pied__marque">
         <a class="pied__logo" href="#hero" aria-label="L’Atelier de Laura, retour en haut de page">
-          <img src="assets/logo/logo-rond-192.png" alt="" width="64" height="64" loading="lazy">
+          <img src="assets/logo/logo-rond-192.webp" alt="" width="64" height="64" loading="lazy">
           <span><span class="pied__nom">L’Atelier de Laura</span><span class="pied__tag">Nail Artist</span></span>
         </a>
         <p>Nail art, semi-permanent, gel, Pop-it, gainage, spa et beauté des pieds. Un cocon en tête-à-tête, à Trets.</p>
@@ -483,6 +483,6 @@
   <script src="js/carte-cadeau.js" defer></script>
   <script src="js/avis.js" defer></script>
   <script src="js/faq.js" defer></script>
-  <script src="js/matcha-gallery.js" defer></script>
+  <script src="js/defile.js?v=20261210d" defer></script>
 </body>
 </html>

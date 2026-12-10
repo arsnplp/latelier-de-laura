@@ -58,7 +58,7 @@ body { margin: 0; font-family: var(--font); color: var(--chocolat); background: 
   place-items: center;
   padding: 2rem;
   text-align: center;
-  background: var(--chocolat) url("../assets/hero/hero-fond.jpg") center / cover no-repeat;
+  background: var(--chocolat) url("../assets/hero/hero-fond.webp") center / cover no-repeat;
 }
 /* léger voile au centre pour la lisibilité du texte */
 .hero::before {
@@ -889,60 +889,60 @@ body { margin: 0; font-family: var(--font); color: var(--chocolat); background: 
 }
 @media (prefers-reduced-motion: reduce) { .rapide__lien span, .rapide__fleche, .rapide__tel { transition: none; } }
 
-/* ---------- Matcha gallery : éventail des albums ----------
-   Même mécanique que l'éventail des boissons de Chacha Pilates, sans texte.
-   Trois positions : .pos-l (gauche), .pos-c (centre), .pos-r (droite). */
-.matcha-gallery[data-etat="vide"] { display: none; }
-.matcha-gallery { background: #fff; color: var(--chocolat); overflow: hidden; text-align: center; padding: clamp(3rem, 7vw, 7rem) clamp(1.25rem, 4vw, 4rem) clamp(4.5rem, 9vw, 8.5rem); }
-.matcha-gallery__titre { max-width: 1400px; margin: 0 auto; }
-.fan-nom { margin: 72px 0 0; font-family: var(--font); font-weight: 500; font-size: clamp(1.7rem, 2.6vw, 2.5rem); line-height: 1; color: var(--chocolat); transition: opacity 0.35s ease; }
-.fan-nom.fondu { opacity: 0; }
-.matcha-gallery__scene { position: relative; max-width: 1200px; margin: 0 auto; }
-.fan {
-  --l: 560px; --h: 374px; --ecart: 330px;
-  --pos-c: translateX(-50%) translateX(0px) translateY(0px) scale(1.18) rotate(0deg);
-  --pos-l: translateX(-50%) translateX(calc(var(--ecart) * -1)) translateY(40px) scale(0.72) rotate(-12deg);
-  --pos-r: translateX(-50%) translateX(var(--ecart)) translateY(40px) scale(0.72) rotate(12deg);
-  --pos-fond: translateX(-50%) translateX(0px) translateY(-6px) scale(0.5) rotate(0deg);
-  position: relative; height: calc(var(--h) * 1.18 + 70px); max-width: 1100px; margin: 0 auto;
+/* ---------- Défilé : une vidéo, quatre styles ----------
+   Le fond de la section reprend le blanc lavande de la vidéo (#F3EBF5) :
+   la vidéo s'y fond, sans cadre. Le voile sert au retour à l'écran de départ. */
+.defile {
+  --fond-video: #F3EBF5;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(2rem, 5vw, 6rem); background: var(--fond-video); color: var(--chocolat); overflow: hidden;
+  padding: clamp(3rem, 6vw, 6rem) clamp(1.25rem, 6vw, 7rem);
 }
-.fan-item {
-  position: absolute; left: 50%; bottom: 0; width: var(--l); height: var(--h); padding: 0; border: 0; background: none;
-  transform-origin: 50% 100%; cursor: pointer; backface-visibility: hidden;
-  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s ease;
+.defile__texte { justify-self: end; max-width: 520px; }
+.defile__titre.titre { margin-bottom: clamp(1.4rem, 2.6vw, 2.2rem); }
+.defile__texte > p { margin: 0; max-width: 34ch; font-weight: 500; font-size: clamp(1.15rem, 1.5vw, 1.5rem); line-height: 1.45; }
+.defile__actions { display: flex; align-items: center; gap: 1.6rem; margin-top: clamp(1.6rem, 3vw, 2.4rem); }
+.defile__btn { height: 54px; border: 0; cursor: pointer; font-family: inherit; background: var(--chocolat); color: var(--blanc-casse); }
+.defile__btn:hover, .defile__btn:focus-visible { background: var(--marron); }
+.defile__btn:focus-visible { outline: 2px solid var(--chocolat); outline-offset: 3px; }
+.defile__btn .btn__icon { background: var(--rose); color: var(--chocolat); }
+/* La flèche avance au lieu de tourner */
+.defile__btn:hover .btn__icon, .defile__btn:focus-visible .btn__icon { transform: translateX(3px); }
+/* Pendant qu'une fille entre, le bouton attend */
+.defile__btn[aria-disabled="true"] { cursor: progress; }
+.defile__btn[aria-disabled="true"] .btn__icon { opacity: 0.55; }
+.defile__compteur { margin: 0; font-size: 1.15rem; font-weight: 500; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.defile__sur { color: var(--marron); }
+
+.defile__scene { position: relative; justify-self: start; height: min(82vh, 860px); aspect-ratio: 1080 / 1916; max-width: 100%; }
+.defile__video {
+  display: block; width: 100%; height: 100%; object-fit: cover; background: var(--fond-video);
+  transition: filter 0.7s ease, transform 0.9s cubic-bezier(0.22, 0.8, 0.2, 1);
+  /* Bords adoucis : la vidéo n'a pas exactement la même teinte partout */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
 }
-.fan-item img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; user-select: none; }
-.fan-item.pos-c { transform: var(--pos-c); z-index: 3; cursor: default; }
-.fan-item.pos-l { transform: var(--pos-l); z-index: 2; opacity: 0.92; }
-.fan-item.pos-r { transform: var(--pos-r); z-index: 2; opacity: 0.92; }
-.fan-item.pos-l:hover, .fan-item.pos-r:hover { opacity: 1; }
-.fan-item:focus-visible { outline: 2px solid var(--chocolat); outline-offset: 6px; }
-/* Un vrai cercle : l'album qui change de côté passe par le fond, caché derrière celui du centre,
-   au lieu de traverser la scène. */
-.fan-item.tour-fond { z-index: 1; animation: fan-tour 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
-.fan-item.tour-fond.vers-r { --depart: var(--pos-l); --arrivee: var(--pos-r); }
-.fan-item.tour-fond.vers-l { --depart: var(--pos-r); --arrivee: var(--pos-l); }
-@keyframes fan-tour { 0% { transform: var(--depart); } 50% { transform: var(--pos-fond); } 100% { transform: var(--arrivee); } }
-.fan-nav { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
-.fan-nav button {
-  width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer; padding: 0;
-  border: 1px solid var(--chocolat); background: transparent; color: var(--chocolat); transition: background 0.3s, color 0.3s;
+.defile__voile {
+  position: absolute; inset: -2px; pointer-events: none; opacity: 0;
+  background: var(--fond-video);
+  transition: opacity 0.7s ease;
 }
-.fan-nav button:hover, .fan-nav button:focus-visible { background: var(--chocolat); color: var(--ivoire); }
-.fan-nav button:focus-visible { outline: 2px solid var(--chocolat); outline-offset: 3px; }
-.fan-nav svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; }
-@media (max-width: 1100px) { .fan { --l: 440px; --h: 294px; --ecart: 240px; } }
-@media (max-width: 640px) {
-  .fan {
-    --l: 270px; --h: 180px; --ecart: 96px; height: calc(var(--h) * 1.12 + 60px);
-    --pos-c: translateX(-50%) translateX(0px) translateY(0px) scale(1.12) rotate(0deg);
-    --pos-l: translateX(-50%) translateX(calc(var(--ecart) * -1)) translateY(34px) scale(0.6) rotate(-14deg);
-    --pos-r: translateX(-50%) translateX(var(--ecart)) translateY(34px) scale(0.6) rotate(14deg);
-  }
-  .fan-nom { margin-top: 52px; }
-  .fan-nav { margin-top: 18px; }
+.defile__mention { position: absolute; right: 0; bottom: -1.9rem; margin: 0; font-size: 0.85rem; font-style: italic; color: var(--marron); opacity: 0.75; }
+/* Retour au départ : la dernière fille se brouille et s'efface dans le blanc */
+.defile.est-en-retour .defile__video { filter: blur(14px); transform: scale(1.04); }
+.defile.est-en-retour .defile__voile { opacity: 1; }
+
+/* Mobile : titre, texte, vidéo, puis le bouton juste sous la vidéo */
+@media (max-width: 860px) {
+  .defile { grid-template-columns: 1fr; gap: 0; }
+  .defile__texte { display: contents; }
+  .defile__titre { order: 1; }
+  .defile__texte > p { order: 2; }
+  .defile__scene { order: 3; justify-self: center; height: min(60vh, 560px); margin-top: 1.4rem; }
+  .defile__actions { order: 4; justify-content: center; margin-top: 2.6rem; }
 }
-@media (prefers-reduced-motion: reduce) { .fan-nom { transition: none; } .fan-item { transition: none; } .fan-item.tour-fond { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .defile__video, .defile__voile { transition: none; } }
 
 /* ---------- À propos : emplacement de la photo de Laura ---------- */
 .apropos__attente {

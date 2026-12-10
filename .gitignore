@@ -1,0 +1,19 @@
+# Fichiers de travail, jamais publiés
+.DS_Store
+.playwright-mcp/
+references/
+_originaux/
+_sauvegarde-*/
+
+# Assets : seuls les fichiers utilisés par le site sont publiés
+/assets/**
+!/assets/**/
+!/assets/fonts/*.woff2
+!/assets/avis/google-g.png
+!/assets/logo/logo-rond-192.webp
+!/assets/hero/hero-fond.webp
+!/assets/galerie/visuel-ongles-lavande.webp
+!/assets/institut/*.webp
+!/assets/prestations/*.webp
+!/assets/rendez-vous/*.webp
+!/assets/video/defile-ongles.mp4
