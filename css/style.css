@@ -244,7 +244,7 @@ body { margin: 0; font-family: var(--font); color: var(--chocolat); background: 
 
 .apropos__visuel { position: relative; margin: 0; }
 .apropos__visuel img {
-  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
   background: var(--nude);
   border-radius: clamp(120px, 17vw, 260px) 6px 6px 6px; /* grand arrondi en haut à gauche, comme la référence */
 }
