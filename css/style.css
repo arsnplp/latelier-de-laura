@@ -284,9 +284,9 @@ body { margin: 0; font-family: var(--font); color: var(--chocolat); background: 
 .carte:focus-visible { outline: 3px solid var(--chocolat); outline-offset: 3px; }
 
 /* La grande carte : titre en haut à gauche, souligné d'un filet */
-.carte--large { grid-column: 1 / -1; aspect-ratio: auto; color: var(--chocolat); }
+.carte--large { grid-column: 1 / -1; aspect-ratio: 12 / 5; color: var(--chocolat); } /* assez haut pour voir la main et les pieds */
 .carte--large::before { inset: 0 45% 0 0; background: linear-gradient(to right, rgba(248, 244, 239, 0.88) 35%, rgba(248, 244, 239, 0)); }
-.carte--large img { object-position: 78% center; }
+.carte--large img { object-position: 78% 25%; }
 .carte--large .carte__voile { background: rgba(229, 211, 197, 0.55); }
 .carte--large .carte__contenu { top: 0; bottom: auto; right: auto; max-width: 60%; padding: clamp(1.2rem, 3vw, 3.2rem) clamp(1.2rem, 4vw, 4.5rem); }
 .carte--large .carte__titre { font-size: clamp(2rem, 4vw, 4.2rem); line-height: 0.95; padding-bottom: 0.25em; border-bottom: 1px solid currentColor; display: inline-block; }
